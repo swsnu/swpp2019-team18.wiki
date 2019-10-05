@@ -156,10 +156,15 @@ Users can see diaries that they ‘Flower’ on the diary list that I ‘Flower�
 ## Sprint
 
 user story 1 : Login, Diary Write and Edit, See previous review,  emotion analysis, categorical data form,  table modeling, calendar, Tag person 
+
 user story 2 : Share
+
 user story 3 : Share, Sort by latest date, ‘flowers’, categories, my ‘flowers’
+
 user story 4 : See previous diaries by calendar, people, categories
+
 user story 5 : Add new person
+
 user story 6 : Diary calendar 
 
 ### Sprint 1 : 9/23 - 10/6
@@ -186,3 +191,7 @@ user story 6 : Diary calendar
 * Final Deploy
 ### Sprint 6 : 12/2 - 12/15
 * Final Report. 
+
+## UI
+
+![](https://github.com/swsnu/swpp2019-team18/blob/master/SDA%20UI.jpeg)
