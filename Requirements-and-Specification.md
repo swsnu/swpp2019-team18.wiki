@@ -1,197 +1,318 @@
-# Project Requirements and Specification
-**Team S.DA **
-***
-Document Revision History
+# Design and Planning(S.Da)
 
-Rev. 1.0. 2019-09-30 - initial version
+Rev. 1.0 2019-10-18 - initial version
 
-## Project Abstract
-Our service provides a workspace for users who want to write a diary and share their diary with anonymous users. Our service helps users to select their topic by offering divided categories and also links relative information like movies or restaurants. Users can evaluate their experience by rating. In addition to this, users can know the emotion of that day by score provided by our emotion analyzing system. Our service provides special space named ‘diary garden’. In ‘diary garden’, users can share their experience with other users.
+# System Architecture
 
+This is client-server interface. 
 
+<img src="https://imgur.com/zqAhozt.png" width=700px>
 
-## Customer
-General Customer: All people who want to write their own diary.
+# Controller
 
-Specific Customer: People who want to get inspiration and be consoled from other people’s diary. People who want to share their story with anonymous people.  
+<img src="https://imgur.com/peNQR88.png" width=700px>
 
-## Competitive Landscape
-### Daylio 
- Daylio is the most popular diary application. Daylio is downloaded by about 5 million people. Daylio provides a simple diary writing system using icons and comments that users write themselves. Users can also record their emotions divided by 5 levels. 
+# View
 
-differences: Our service provides a emotion analyzing program. So, users don't have to select their emotion when they write a diary. Our service can also get your diaries to share other users. Like daylio, our service uses categories that can help users to write a diary easily. However, our service can reorganize user's diaries by categories. 
-### Moci 
- Moci is a social application which provides space that people can share their stories anonymously. Moci is downloaded by about a million people. Users upload cards with some sentences and they are shared with other users. These cards can be categorized by some keywords such as counseling, friendship, etc. Moci can detect users’ location, showing cards which are near them. 
+![](https://imgur.com/LYsetsC)
 
-Difference : Our service is more focus on diary, not a short sentence. We also provide an anonymous sharing system, but users can choose whether sharing or just keep it privately. 
-### Instagram 
- Instagram is a popular SNS service that over 1,000,000,000 people use. Basically, Instagram users upload a post with at least one photo and some text. When people post about something, they add #Hashtag and it can be used as a ‘search keyword’. By using #hashtags, people can see other people’s posts that talk about specific keywords. Also, many people use instagram as a ‘diary’ and share their life with #hashtags. 
+## Sign up page ('/sign_up')
 
- Difference: Instagram is developed as a ‘Social Network Service’, fundamentally. User’s own ‘space’ is subscribed by other people, ‘followers’, and the user subscribes (follows) other people’s space. Although Instagram user can see unspecified individual’s posts by #hashtags, every post that can be seen in the service is not anonymous.  
-### Trost 
-Trost is a psychology consultation service that offers a professional text consultation service. They also provide an emotion scanner service that analyzes mental state via text analysis. Scanner classifies text into eight emotions like love, happiness, sadness, frustration, etc. Over 4,700,000 people downloaded this app. 
+sign up a new user
 
-Difference: Our service can offer long-term analysis as the user writes diaries and give more specific emotion analysis based on keywords of diary. 
+Get 'nickname', 'email', 'password' as user inputs
 
-## User Stories
-### #1
-feature : Writing Diary,  Analyzing emotion.
+## Login page('/login')
 
-* actor : An user who wants to write a diary about a movie named ‘exit’.
+Get 'email' , 'password' as input
 
-* prerequisite: the user must be logged in the service. Friend information must be added.
+Service name and logo 
 
-* scenario: 
+## Common Components
 
-1. Click ‘Write’ button then, user can see several keywords(ex- movie, dining, people, travelling, etc).
-2. User select ‘Movie’ keyword. 
-3. Pop-up box is shown in the writing space. User type ‘Exit’ which watched today, and select collect movie in the search pop-up list.
-4. The movie poster appears on the screen, and user rates the movie 4 out of 5 stars. 
-5. User types friend name, who watched movie together, and selects in the previously saved list.
-6. User writes diaries about the movie (or just anything user wants to write down).
-7. Click ‘Save button’ and completed diary is shown on the screen.
-8. Message “Analyzing your emotion” is appeared on the screen, then emotion score(0-100) is shown.
-9. New diary is added. 
+These components are always shown on the top side except for 'Sign up' page and 'Log in' page
 
-* error condition & required behavior: 
-1. If there is no such information(like movie data, location data, etc) in the database, we just use user input and connect with base image. 
-2. If user’s input is not enough to analyze emotion, alert message “No enough information to analyze your emotion”. 
-3. If leave the page during writing without temporary save, alert message “Your diary wasn’t saved” and do not reflect it in the database.
+- User can select *'Diary Garden'* button, '*My Garden*' button, '*Logout'* button
 
-* acceptance test:
-1. When user enters every input and press the save button, “Saved” massage will be alerted.
-2. User’s evaluation, text, emotion score about text will be stored on the server, and the user can check the diary by selecting the date.  
-3. The type of category(‘Movie’ in this story), friends name entered by user will be displayed in tag format, which can be checked on the diary. 
+default page is 'Diary List' page
 
-### #2
-* feature : Dairy sharing service
-* actor : An user who wants to share their diary anonymously 
-* prerequisite : User should be logged-in and wrote today’s dairy.
-* scenario:
-1. User press the share button on the past diary.
-2. The message “Do you want to post the diary at the diary garden?” pop up and the user chooses the “Post” button among the “Post”, “Edit and Post”, “Cancel” buttons. 
-3. Press the “diaries in the garden” button. 
-4. User’s dairy that sent to the garden so far appears in the latest order.
-5. Remove the diary sent to the garden yesterday, by pressing the “unshare” button.
+If User clicks 'Diary Garden' button, navigate to 'Diary Garden' Page
 
+If User clicks 'My Garden' button, navigate to 'My garden' page 
 
-* error condition & required behavior: 
-1. When the user pressed the “Edit and Post” button, edits the article and leaves the screen, a warning message “The changes will not be reflected” will be displayed. If the user chooses to exit, the changes will not be reflected.
+If User click 'Logout' button, navigate to Login page
 
-* acceptance test: 
-1. When user press the share button, user will see a notification that says "Shared."
-2. From the user's point of view, if there is a diary in the garden that the user clicked to share, it can be considered that the diary was correctly shared.
-3. After pressing Cancel sharing, if the diary is not found in the garden, the sharing is considered canceled.
+If User click 'S.DA' logo, navigate to 'Diary List' page
 
+## Diary List page('/diary')
 
-### #3
-* feature: Reading someone else’s diary by category
-* actor: User who want to read other people’s diary about traveling
-* prerequisite: user should be logged-in and other people’s diary should be shared in ‘diary garden’
-* scenario: 
-1. Click  ‘diary garden’ on the top of the screen.
- Diaries are shown in the latest order.
-2. Click the ‘Browse by Category’ tab and select the ‘travel’ category. 
-3. Appreciate other users’ diaries related to ‘travel’ 
-4. Click ‘Flower’ on a favorite diary
-5. Click ‘diaries that I Flower’ on the left side
-6. Diary list that I ‘Flower’ is shown and click a diary that I want to see.
-7. The diary is shown on the right side. 
+Default component
 
-* error condition & required behavior:
-1. When a user clicks ‘Flower’ on the diary deleted by canceling share, “Diary doesn’t exist anymore” message appears and the user was got back to the ‘diary garden’
+- left side : calendar
+- right side : today's diary(***my_diary_component )***(if there is no diary, show 'Oh, there is no diary' message')
 
-* acceptance test:
-1. When users click ‘Flower’, they can see the number of ‘Flower’ increases. 
-Users can see diaries that they ‘Flower’ on the diary list that I ‘Flower’
+There are three tabs on the left side('Calendar, 'Category', 'People')
 
+Left side component changes upon by what tabs user selected
 
+- calendar tab : monthly calendar / 'Add' button on a daily box/ box that can change the date
+- category tab : Category boxes(when users click this category, Users can see diaries by category on the right side)
+- People tab : People boxes(when users click this person, Users can see diaries related with this person on the right site) / New person button(New person pop up!)
+    - New person pop up : get 'name', 'detail' as input
 
-### #4
-* feature : Looking back one’s previous diary 
-* actor : An user who wants to look back upon their past. 
-* prerequisite : User should be logged-in. Previous diary should be saved. 
-* scenario: 
-1. Click an arrow on the left side of the screen, then calendar is shown
-2. Scroll the list of past diaries and select the day that user want to see.
-3. Click ‘category’ button on the top of the calendar side to see past diaries about ‘dining’, then ‘calender’ side turns to the ‘categories’
-4. Click ‘Dining’ of the category, then diaries about dining appear on the right side in newest order
-5. Click ‘people’ button, then ‘category’ side  turns to the ‘list of people(that I saved)’.
-6. Click the button of the specific person, then diaries that tagged with that person are shown on the right side in newest order.
-* acceptance test
-1. Diaries written in and related to specific day, categories and people, respectively, are shown on the right of the screen. 
-### #5
-* feature: Adding friend list
-* actor : An user who want to add a friend information
-* prerequisite : User should be logged-in
-* scenario: 
-1. Press ‘People’ button on the top of the calendar. 
-2. ‘Calendar’ side turns to the ‘list of people that I saved’
-3. Click ‘Add new person’ button that on the bottom of the people list.
-4. A Pop-up to get the person information is shown. 
-5. Enter the person’s name and specific information.
-6. Click ‘save’, then the pop-up disappears.
+### Diary Component(In Diary List page)
 
-* error condition & required behavior:
-1. When user get out of the page without saving the entered person information, it would not be saved. 
+***my_diary_component*** 
 
-* Acceptance test :
-1. User can see the added person in the people list on the left side of the screen with lexicographical order after adding a new person.  
- 
-### #6
-* feature: Searching specific date.
-* actor: An user who want to see diaries that written in the October 2018
-* prerequisite : User should be logged-in.
-* scenario : 
-1. Press the "Select Year, Month" button located under the calendar.
-2. A pop-up to select the year and month will appear, and select '2018' and 'October'.
-3. Press 'Move Date'.
-4. Pop up disappears.
- 
- 
-* Acceptance test:
-1. When the popup disappears, the calendar on the left screen changes to the calendar for the selected year / month.
+Each diary(***my_diary_component )*** have menu button in the lower right corner.
 
+If the user click '...' button, *share, edit, delete pop-up* is appeared. 
 
-## Sprint
+If the user click 'share' button, check pop-up is appeared. 
 
-user story 1 : Login, Diary Write and Edit, See previous review,  emotion analysis, categorical data form,  table modeling, calendar, Tag person 
+- click 'yes' button, alert 'Share Succeed' message and all pop-up is disappeared.
+- click 'edit/share' button, edit pop-up is appeared. Get 'edit_content' as input. If user click 'Cancel' button, all pop-up is disappeared. If user click 'Confirm' button, alert 'Share Succeed' message and all pop-up is disappeared.
+- click 'no' button, all pop-up is disappeared.
 
-user story 2 : Share
+If the user click 'edit' button, navigate to the Edit page.
 
-user story 3 : Share, Sort by latest date, ‘flowers’, categories, my ‘flowers’
+If the user click 'delete' button, check pop-up is appeared. 
 
-user story 4 : See previous diaries by calendar, people, categories
+- click 'Yes', delete diary
+- click 'No', pop-up is disappeared.
 
-user story 5 : Add new person
+## Write page('/diary/write)
 
-user story 6 : Diary calendar 
+Write a new diary
 
-### Sprint 1 : 9/23 - 10/6
-### Sprint 2 : 10/7 - 10/20
-* Table Modelling 
-* SignUp, Login 
-* Simple write and edit, delete page.
-* Make diary calendar.
-### * Sprint 3 : 10/21 - 11/3
-* Add person, tag person, categorical modeling
-* See previous diary by calendar, people, categories.
-* Get main activity name by input and Recommend the most similar ones.
-* First Deploy.
-### * Sprint 4 : 11/4 - 11/17
-* ML Model training on Naver movie comment dataset. 
-* Add thumbnail Image by category. 
-* Sharing diaries with others
-* Sorting diaries by latest date, ‘flowers’, categories, my ‘flowers’ in ‘Diary Garden’
-* Second Deploy
-### Sprint 5 : 11/18 - 12/1
-* Like 
-* Emotion analysis using text data. 
-* Diary filtering.  
-* Final Deploy
-### Sprint 6 : 12/2 - 12/15
-* Final Report. 
+There are 17 buttons : movie, game, restaurant, book, travel, drama, performance, relationship, rest, exercise, shopping, study, food , work, sports, hobby, etc.
 
-## UI
+if the user clicks each keyword button, screen is changed into writing format. 
 
-![](https://github.com/swsnu/swpp2019-team18/blob/master/SDA%20UI.jpeg)
+For movie, game, restaurant, book, travel, drama, performance keywords(Type 2),
+
+- Get *'person_tag' , 'title', 'score', 'diary_content'*  as input
+
+For relationship keyword(Type 1),
+
+- Get '*subcategory'* among 'Love, Friend, Family, Etc' as input
+- Get *'person_tag', 'diary_content'* as input
+
+For sport keyword(Type 1),
+
+- Get '*subcategory'* as input.
+- Get *'person_tag', 'diary_content'* as input
+
+For rest, exercising, shopping, study, food , work, hobby, etc keywords(Type 3),
+
+- Get *'person_tag', 'diary_content'* as input
+
+If the user clicks 'Confirm' button, Emotion Score is shown on the screen and navigate to the Diary List page. 
+
+## Edit page('/diary/edit/:id')
+
+Edit a diary
+
+Edit page show up the diary that correspond to the id
+
+writing format that is same to write page is shown
+
+### Diary Component(In garden page)
+
+***thumbnail_garden_diary_component*** has a '*thumbnail*' on the top side, and *'thumbnail'* is clickable.
+
+- If User Clicks  'thumbnail', ***detailed_garden_diary_component*** showed up on the screen.
+
+***thumbnail_garden_diary_component*** has a '*flower*' button, and '*number_of_flowers'*(Integer) on the buttom side.
+
+- If User clicks *'flower'* button, color of *'flower'* button changes, and '*number_of_flowers'* increases.
+
+***detailed_garden_diary_component*** has a '*content'* (string body) on the top side. It shows full content of diary. 
+
+***detailed_garden_diary_component*** has a '*flower*' button, and '*number_of_flowers'*(Integer) on the bottom side.(same as ***thumbnail_garden_diary_component)***
+
+- If User clicks *'flower'* button, color of *'flower'* button changes, and '*number_of_flowers'* increases. (same as ***thumbnail_garden_diary_component)***
+
+## Diary garden page('/garden')
+
+Default component : 
+
+Left side : User can select either *'Category*' button or '*My Flower*' button
+
+- If User selects *'Category' button,* choosable Category lists showed up under the '*Category'* button. If user clicks one of the category that wants to see, right side only shows diaries about selected category. User can select only one category at once.
+- If User selects '*My flower'*, right side component shows diaries that user gave *'Flower' to.*
+
+Right Side : Default : Recently shared diaries by other users are shown up in form of ***thumbnail*_*garden_diary_component*** (No classification under the category in default state). User can select either '*sort by newest*' or '*sort by flowers*'. 
+
+- If user select '*sort by newest*', right side components shows recently shared diaries first.
+- If user select '*sort by flower*', right side component shows most-flowered diaries first.
+
+## My garden page('/garden/my')
+
+Thumbnails of Diary(***thumbnail*_*garden_diary_component)*** that a user share with other people is on the screen. 
+
+Each thumbnail has the number of flowers on the lower left side of thumbnail
+
+- If User Clicks  'thumbnail', ***detailed_garden_diary_component*** showed up on the screen.
+
+Each thumbnail has cancel button on the lower right side of thumbnail.
+
+- If user clicks 'cancel' button, Alert is shown on the screen.
+- Alert ask to users that "Do you really want?" and has 'YES' button and 'No' button.
+- If user clicks 'Yes' button, that diary is deleted in garden diary database.
+
+# Model
+
+Here is relation schema of our model. 
+
+<img src="https://imgur.com/4ti0r2f.png" width=700px>
+
+Rectangle stands for relation schema. PK is abbreviation of Primary Key, and FK is abbreviation of Foreign key. Table with blue title is for representing relation with each models. Foreign key constraints is represented with lines. 
+
+We separate category model into three types by needed informations of each category. type 1(exercise, work, hobby....etc)  need only 'title', and type 2(movie, book, game... etc) need 'title' and 'rating', and type 3(sports, relationship... etc) need no extra information.   
+
+'title' attribute of type 2 category is dependent on external database. 
+
+# Design Details
+
+## Frontend Design
+
+### Frontend Components
+
+![](https://imgur.com/wSOX9Jk)
+## Frontend Algorithms
+
+### Component
+
+**Login**
+
+- onClickLogInButton(email : string, password : string) : call backend signin Api. If user’s input exists, direct to the diary_list_page. If not, alert to user.
+- onClickSignUpButton() : Driect to Sing_up page
+
+**Sign_up**
+
+- onClickSignUpButton() : Make a new User. If the email exist already, alert to user and deny sign up.
+
+**Topbar**
+
+- onClickLogoButton(): when user click this button, direct to diary_list_page
+- onClickDiaryGardenButton(): when user click this button, direct to garden_main_page
+- onClickMyGardenButton(): when user click this button, direct to garden Mylist page
+- onClickLogOutButton(): when user click this button,user is logged out and direct to Login page
+
+**Garden main**
+
+- onClickSpecifiedCategoryButton : If user clicks one of the category that wants to see, right side only shows diaries about selected category. User can select only one category at once.
+- onClickCategoryButton : show choosable category list
+- onClickMyFlower : call diary my flower api
+- onClickThumbnail : call detail diary page api
+- onClickSortByNewest : call diary list order by new date api
+- onClickSortByFlowers : call diary list order by flower numbers api
+
+**Garden myList**
+
+- onClickThumbnail : call detail diary page api
+- onClickCancel : call garden diary delete api
+
+**garden_main_page**
+
+- onClickCategoryTab : change right side component to ‘diary_list_page_calendar’
+- onClickCalendarTab : change right side component into ‘diary_list_page_category’
+- onClickPersonTab : change right side component into ‘diary_list_page_person’
+
+**write**
+
+- onClickType1Button : Show Type1 Category diary form. (input : title, diary_content, person_tag)
+- onClickType2Button : Show Type2 Category diary form. (input : title, score, diary_content, person_tag)
+- onClickRelationshipButton : Show Relationship Category diary form. (input : title, subcategory, diary_content, person_tag)
+- onClickSportButton : Show Sport Category diary form. (input : title, subcategory, diary_content, person_tag)
+
+**edit**
+
+- onClickConfirmButton : Edit diary database and return the diary_id. Redirect to diary list
+- onClickCancelButton : Redirect to diary list page.
+
+### Sub Component
+
+**my_diary_components**
+
+- onClickMenuButton : show three buttons(share, edit, delete)
+- onClickMenuShareButton : share diary immediately
+- onClickMenuShareEditButton : show menu_share_edit_content input
+- onClickMenuShareEditConfirmButton : share editted diary
+- onClickMenuEditButton : edit diary
+- onClickMenuDeleteButton : delete diary
+
+**diary_list_page_calendar**
+
+- onClickSelectedDate : show my_diary_components of selected day on the left side
+- onClickMoveDate : change subcomponents [MONTH-DD] buttons of designated year-month
+
+**diary_list_page_person**
+
+- onClickSelectedPerson : show my_diary_components about selected person on the left side
+- onClickAddPerson : show add_person_component to get new person information
+
+**diary_list_page_category**
+
+- onClickSelectedCategory : show my_diary_components about selected category on the left side
+
+### Services
+
+**User Service**
+
+- signUp(email : string, password: string, nickname : string) : Call Backend signup API, and return the result.
+- signIn(email : string, password: string) : Call backend signin API, and return the result.
+- signOut() : Call backend signout API.
+
+**My Diary Service**
+
+- uploadNewDiary (user_id : integer, content : string, category_id : integer, date : date, emotion_score : integer) : Call backend diary upload API, and return the result
+- editDiary(user_id : integer, content : string, category_id : integer, date : date, emotion_score : integer, diary_id) : Call backend diary edit API, and return the result
+- deleteDiary(user_id : integer, diary_id : integer) Call backend diary delete API, and return the result
+- getDiaryByDate(user_id : integer, date, date) Call backend get_diary_by_date API, and return the diary
+- getDiaryByCategory(user_id : integer, catergory_id : integer) Call backend get_diary_by_category API, and return the diary
+- getDiaryByPerson (user_id : integer, person_id: integer)   Call backend get_diary_by_person API, and return the diary.
+- getMyPerson(user_id : integer) : call backend get person API, and return persons
+- shareMyDiary (garden_id: integer, user_id: integer, diary_id: integer, category_id: integer, content: string, shared_time: integer) : Call backend share diary API, and return result.
+
+**Garden Diary Service**
+
+- getAllGardenDiary(garden_id: integer, shared_time: integer) → : Call backend get_all_garden_dairy API to get all garden diaries.
+- getMyGardenDiary() : Call backend get_my_garden_diary API to get all my shared diaries.
+- deleteGardenDiary(garden_id : integer) : Call backend delete_garden_diary API to delete specific diary.
+- getMyFlowerDiary() : Call backend get_my_flower_diary API to get diaries that user gave flower.
+- giveFlower(garden_id : integer) : Call backend give_flower API to add flower number.
+- getGardenDiaryByCategory(category_id : integer) : Call backend get_garden_diary_by_category API to get diaries by category.
+
+### Frontend Relation
+
+![](https://imgur.com/TnrLMfp.png)
+
+## Backend Design
+
+![](https://imgur.com/z8IrePI.png)
+
+# implementation plan
+
+![](https://imgur.com/oj4FyFg.png)
+
+# Testing plan
+
+## Unit Testing
+
+All modules and every component will be tested. We would test modules by using the following test frameworks and python libraries. We expect the code coverage is over 90%.
+
+- React : Enzyme, jest
+- Django : python unit test
+
+## **Function Testing**
+
+Every API should be tested. we will use the following frameworks and mock data to test API. In sprint 3 we will cover test RESTful API about authentication, Post writing, editing, deleting, Calendar. In sprint4 we will cover tests about sharing, emotion analysis. In sprint5 we will cover test Naver movie API. 
+
+## Acceptance & Integration Testing
+
+We will do an acceptance test using BDD tools. Cucumber is useful when mapping user stories into tests for the user and provides testing without a human in the loop to perform the actions. In sprint3 we will test writing and looking back story which corresponds to user story1. Also In sprint4 we will test sharing a diary user story which corresponds to user story2.  We will cover testing on remaining user story3, 4, 5, 6  in sprint5. For continuous integration testing, we will use Travis CI. 
+
+- Acceptance Testing : Cucumber
+- Integration Testing : Travis CI
