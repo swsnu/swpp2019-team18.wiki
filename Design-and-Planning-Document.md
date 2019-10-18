@@ -1,18 +1,28 @@
-# Design and Planning
+# Design and Planning(S.Da)
+
+Rev. 1.0 2019-10-18 - initial version
+
+# System Architecture
+
+This is client-server interface. 
+
+<img src="https://imgur.com/zqAhozt.png" width=700px>
+
+# Controller
+
+<img src="https://imgur.com/peNQR88.png" width=600px>
 
 # View
 
+![](https://imgur.com/LYsetsC)
 
-![](https://imgur.com/5j9cT3A.png)
-
-
-### Sign up page ('/sign_up')
+## Sign up page ('/sign_up')
 
 sign up a new user
 
 Get 'nickname', 'email', 'password' as user inputs
 
-### Login page('/login')
+## Login page('/login')
 
 Get 'email' , 'password' as input
 
@@ -151,17 +161,28 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 - Alert ask to users that "Do you really want?" and has 'YES' button and 'No' button.
 - If user clicks 'Yes' button, that diary is deleted in garden diary database.
 
+# Model
+
+Here is relation schema of our model. 
+
+<img src="https://imgur.com/4ti0r2f.png" width=700px>
+
+Rectangle stands for relation schema. PK is abbreviation of Primary Key, and FK is abbreviation of Foreign key. Table with blue title is for representing relation with each models. Foreign key constraints is represented with lines. 
+
+We separate category model into three types by needed informations of each category. type 1(exercise, work, hobby....etc)  need only 'title', and type 2(movie, book, game... etc) need 'title' and 'rating', and type 3(sports, relationship... etc) need no extra information.   
+
+'title' attribute of type 2 category is dependent on external database. 
+
 # Design Details
 
 ## Frontend Design
 
 ### Frontend Components
 
- 
+![](https://imgur.com/wSOX9Jk)
+## Frontend Algorithms
 
-![](https://imgur.com/wSOX9Jk.png)
-
-### Frontend Algorithms
+### Component
 
 **Login**
 
@@ -190,7 +211,7 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 
 **Garden myList**
 
-- onClickThumbnail : call detail diary page pi
+- onClickThumbnail : call detail diary page api
 - onClickCancel : call garden diary delete api
 
 **garden_main_page**
@@ -198,6 +219,20 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 - onClickCategoryTab : change right side component to ‘diary_list_page_calendar’
 - onClickCalendarTab : change right side component into ‘diary_list_page_category’
 - onClickPersonTab : change right side component into ‘diary_list_page_person’
+
+**write**
+
+- onClickType1Button : Show Type1 Category diary form. (input : title, diary_content, person_tag)
+- onClickType2Button : Show Type2 Category diary form. (input : title, score, diary_content, person_tag)
+- onClickRelationshipButton : Show Relationship Category diary form. (input : title, subcategory, diary_content, person_tag)
+- onClickSportButton : Show Sport Category diary form. (input : title, subcategory, diary_content, person_tag)
+
+**edit**
+
+- onClickConfirmButton : Edit diary database and return the diary_id. Redirect to diary list
+- onClickCancelButton : Redirect to diary list page.
+
+### Sub Component
 
 **my_diary_components**
 
@@ -222,17 +257,33 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 
 - onClickSelectedCategory : show my_diary_components about selected category on the left side
 
-**write**
+### Services
 
-- onClickType1Button : Show Type1 Category diary form. (input : title, diary_content, person_tag)
-- onClickType2Button : Show Type2 Category diary form. (input : title, score, diary_content, person_tag)
-- onClickRelationshipButton : Show Relationship Category diary form. (input : title, subcategory, diary_content, person_tag)
-- onClickSportButton : Show Sport Category diary form. (input : title, subcategory, diary_content, person_tag)
+**User Service**
 
-**edit**
+- signUp(email : string, password: string, nickname : string) : Call Backend signup API, and return the result.
+- signIn(email : string, password: string) : Call backend signin API, and return the result.
+- signOut() : Call backend signout API.
 
-- onClickConfirmButton : Make new diary database and return the diary_id. Redirect to diary li
-- onClickCancelButton : Redirect to diary list page
+**My Diary Service**
+
+- uploadNewDiary (user_id : integer, content : string, category_id : integer, date : date, emotion_score : integer) : Call backend diary upload API, and return the result
+- editDiary(user_id : integer, content : string, category_id : integer, date : date, emotion_score : integer, diary_id) : Call backend diary edit API, and return the result
+- deleteDiary(user_id : integer, diary_id : integer) Call backend diary delete API, and return the result
+- getDiaryByDate(user_id : integer, date, date) Call backend get_diary_by_date API, and return the diary
+- getDiaryByCategory(user_id : integer, catergory_id : integer) Call backend get_diary_by_category API, and return the diary
+- getDiaryByPerson (user_id : integer, person_id: integer)   Call backend get_diary_by_person API, and return the diary.
+- getMyPerson(user_id : integer) : call backend get person API, and return persons
+- shareMyDiary (garden_id: integer, user_id: integer, diary_id: integer, category_id: integer, content: string, shared_time: integer) : Call backend share diary API, and return result.
+
+**Garden Diary Service**
+
+- getAllGardenDiary(garden_id: integer, shared_time: integer) → : Call backend get_all_garden_dairy API to get all garden diaries.
+- getMyGardenDiary() : Call backend get_my_garden_diary API to get all my shared diaries.
+- deleteGardenDiary(garden_id : integer) : Call backend delete_garden_diary API to delete specific diary.
+- getMyFlowerDiary() : Call backend get_my_flower_diary API to get diaries that user gave flower.
+- giveFlower(garden_id : integer) : Call backend give_flower API to add flower number.
+- getGardenDiaryByCategory(category_id : integer) : Call backend get_garden_diary_by_category API to get diaries by category.
 
 ### Frontend Relation
 
@@ -240,23 +291,28 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 
 ## Backend Design
 
-![](https://imgur.com/aCxUuU2.png)
+![](https://imgur.com/z8IrePI.png)
 
+# implementation plan
 
-![](https://imgur.com/IxTDDUW.png)
+![](https://imgur.com/oj4FyFg.png)
 
+# Testing plan
 
-<img src="https://imgur.com/a2TWh3F.png" width=800px>
+## Unit Testing
 
-# Test plan
-
-## Unit Testing and Function Testing
-
-All modules and every componenets will be tested. We would test modules by using following test framewords and python libraries. We expect the code coverage is over 90%.
+All modules and every component will be tested. We would test modules by using the following test frameworks and python libraries. We expect the code coverage is over 90%.
 
 - React : Enzyme, jest
 - Django : python unit test
 
+## **Function Testing**
+
+Every API should be tested. we will use the following frameworks and mock data to test API. In sprint 3 we will cover test RESTful API about authentication, Post writing, editing, deleting, Calendar. In sprint4 we will cover tests about sharing, emotion analysis. In sprint5 we will cover test Naver movie API. 
+
 ## Acceptance & Integration Testing
 
-We will do acceptance test by using bdd test tool.
+We will do an acceptance test using BDD tools. Cucumber is useful when mapping user stories into tests for the user and provides testing without a human in the loop to perform the actions. In sprint3 we will test writing and looking back story which corresponds to user story1. Also In sprint4 we will test sharing a diary user story which corresponds to user story2.  We will cover testing on remaining user story3, 4, 5, 6  in sprint5. For continuous integration testing, we will use Travis CI. 
+
+- Acceptance Testing : Cucumber
+- Integration Testing : Travis CI
