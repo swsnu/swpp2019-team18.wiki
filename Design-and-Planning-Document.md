@@ -14,7 +14,7 @@ This is client-server interface.
 
 # View
 
-![](https://imgur.com/LYsetsC)
+![](https://imgur.com/LYsetsC.png)
 
 ## Sign up page ('/sign_up')
 
@@ -179,7 +179,7 @@ We separate category model into three types by needed informations of each categ
 
 ### Frontend Components
 
-![](https://imgur.com/wSOX9Jk)
+![](https://imgur.com/wSOX9Jk.png)
 ## Frontend Algorithms
 
 ### Component
