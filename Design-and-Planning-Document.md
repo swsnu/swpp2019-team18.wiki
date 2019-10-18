@@ -240,13 +240,13 @@ Each thumbnail has cancel button on the lower right side of thumbnail.
 
 ## Backend Design
 
-[API Table](https://www.notion.so/45d6d10c01744247a9be3a2844b760c5)
+![](https://imgur.com/aCxUuU2.png)
 
-# implementation plan
 
-[Product backlog](https://www.notion.so/cbeaa5de2ebe48f1a2d4e1a063c34905)
+![](https://imgur.com/IxTDDUW.png)
 
-[Sprint3 Backlog](https://www.notion.so/ecb6a833ea4f45818bf29acc38525189)
+
+<img src="https://imgur.com/a2TWh3F.png" width=800px>
 
 # Test plan
 
