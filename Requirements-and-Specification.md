@@ -10,7 +10,7 @@ This is client-server interface.
 
 # Controller
 
-<img src="https://imgur.com/peNQR88.png" width=700px>
+<img src="https://imgur.com/peNQR88.png" width=600px>
 
 # View
 
