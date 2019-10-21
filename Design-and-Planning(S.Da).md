@@ -1,4 +1,3 @@
-# Design and Planning(S.Da)
 
 Rev. 1.0 2019-10-18 - initial version
 
