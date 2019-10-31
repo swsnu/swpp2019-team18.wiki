@@ -10,11 +10,11 @@
 
 
 ## Demo
-### sign_up, log_in, log_out
+1. sign_up, log_in, log_out :  
  make new user and log in and out  
-### Write diary(by category) + tag person / Edit diary / Delete diary
+2. Write diary(by category) + tag person / Edit diary / Delete diary :  
  make a new person to tag, and make a new diary by category and tag person that made before.
  edit diary that made, and delete that diary
-### See previous diaries by date, person, category
+3. See previous diaries by date, person, category :  
  see diaries that were made already by date / person / category.
 
